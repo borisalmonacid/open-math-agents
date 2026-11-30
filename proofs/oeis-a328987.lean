@@ -2,18 +2,9 @@ import OMAStatements.S_oeis_a328987
 import Mathlib
 
 /-!
-# A328987: Barker's conjectured recurrence (and generating function) is false
+# oeis-a328987
 
-The entry lists a(0), ..., a(54), and the conjectured recurrence
-a(n) = a(n-1) + a(n-12) - a(n-13) agrees with all of them. It first fails at n = 61:
-a(61) = 358, while a(60) + a(49) - a(48) = 353 + 290 - 283 = 360.
-
-The statement defines "smallest missing number" as an infimum, which does not compute. Here a
-small machine computes the same lists: it carries the list of terms and a pointer `k` such that
-every positive integer below `k` is in the list (`Covered`), moves the pointer up to the first
-number that is not in the list, and gives no answer (`none`) if the pointer did not get there.
-`run_spec` proves that whenever the machine answers, its list is `terms n` of the statement.
-The values are then kernel computations. Controls: the 55 listed terms (`a_listed`).
+Shortened from the previously accepted proof by removing declarations it does not use.
 -/
 
 namespace OMA.S_oeis_a328987
@@ -125,17 +116,6 @@ lemma a_of_cval {n v : ℕ} (h : cval n = some v) : a n = v := by
     rw [hr] at h
     have hv : s.1.headD 0 = v := Option.some.inj h
     rw [a, (run_spec n s hr).1, hv]
-
-/-- The entry's 55 listed terms a(0), ..., a(54). -/
-def listed : List ℕ :=
-  [3, 10, 15, 20, 27, 32, 39, 44, 51, 56, 61, 68, 73, 80, 85, 90, 97, 102, 109, 114, 119,
-   126, 131, 138, 143, 150, 155, 160, 167, 172, 179, 184, 189, 196, 201, 208, 213, 220,
-   225, 230, 237, 242, 249, 254, 259, 266, 271, 278, 283, 290, 295, 300, 307, 312, 319]
-
-lemma cval_listed : ∀ n, n < 55 → cval n = some (listed.getD n 0) := by decide +kernel
-
-/-- Controls: the definition gives every term the entry lists. -/
-lemma a_listed (n : ℕ) (hn : n < 55) : a n = listed.getD n 0 := a_of_cval (cval_listed n hn)
 
 lemma a_48 : a 48 = 283 := a_of_cval (by decide +kernel)
 lemma a_49 : a 49 = 290 := a_of_cval (by decide +kernel)
